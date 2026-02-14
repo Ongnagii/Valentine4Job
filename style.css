@@ -1,0 +1,373 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("image/VLT_2026_BG_Start.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  font-family: 'Kanit', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+h1 {
+  margin-top: -30px;
+  letter-spacing: 0.6px;
+  font-size: clamp(28px, 4vw, 16px);
+  color: #ff71da;
+  background-color: rgb(255, 255, 255);
+  border-style: solid;
+  border-color: #0066ff;
+  border-radius: 5px;
+  border-bottom-width: thick;
+  width: 400px;
+  block-size: 40px;
+  text-align: center;
+}
+
+.h1-name{
+  color: #0066ff;
+}
+
+.subtitle {
+  font-size: clamp(14px, 4vw, 16px);
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.love-thinking{
+  color: white;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+/* หน้าหลัก */
+#start-screen {
+  min-height: 100vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 500px;
+  height: 362px;
+  object-fit: cover;
+  border-radius: 0%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  margin-top: 30px;
+}
+
+.love-title {
+  font-size: clamp(20px, 5vw, 28px);
+  margin-bottom: 10px;
+}
+
+.loading-img {
+  width: 250px;
+  object-fit: cover;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+#lover-name {
+  color: #0066ff;
+}
+
+/* Start Game Button*/
+.start-btn {
+  background: white;
+  color: #0066ff;
+  border: 3px solid #0066ff;
+  border-radius: 5px;
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  color: white;
+  background: #0066ff;
+}
+
+#game-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#start-screen,
+#game-screen {
+  position: absolute;
+  inset: 0;              /* top:0 left:0 right:0 bottom:0 */
+  width: 100%;
+  min-height: 100svh;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-content: center;
+  margin: 10px auto;
+  width: min(90vw, 300px);
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  aspect-ratio: 1 / 1;
+  background: white;
+  border-radius: 16px;
+  font-size: clamp(28px, 8vw, 42px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.cell:hover {
+  background: #ffe6ea;
+}
+
+.mark {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+button {
+  background: #0066ff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: "Kanit", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+button:hover {
+  color: #0066ff;
+  background: #ccf6ff;
+}
+
+/* ตอนบอทคิด */
+#board.disabled {
+  opacity: 0.6;
+  pointer-events: none; /* สำคัญมาก: คลิกไม่ได้ */
+}
+
+#board.disabled .cell {
+  cursor: not-allowed;
+}
+
+/* หัวใจบอทคิด */
+#bot-thinking {
+  font-size: 48px;
+  margin: 5px 0 5px;
+  display: none; /* ซ่อนไว้ก่อน */
+  animation: heartbeat 1s infinite;
+  align-items: center;
+}
+
+/* animation หัวใจเต้น */
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.2); }
+  50%  { transform: scale(1); }
+  75%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* พื้นหลัง pop up */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup.hidden {
+  display: none;
+}
+
+/* กล่อง pop up */
+.popup-content {
+  background: white;
+  border: 10px solid #0066ff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 300px;
+  animation: popupShow 0.4s ease;
+}
+
+.popup-content img {
+  width: 100%;
+  border-radius: 0px;
+}
+
+.popup-content h2 {
+  color: #0066ff;
+}
+
+/* โทนตอนชนะ */
+.popup.win .popup-content {
+  border: 4px solid #0066ff;
+}
+
+.popup.win h2 {
+  color: #0066ff;
+}
+
+/* โทนตอนแพ้ */
+.popup.lose .popup-content {
+  border: 4px solid #0066ff;
+}
+
+.popup.lose h2 {
+  color: #ff71da;
+}
+
+/* โทนตอนเสมอ */
+.popup.draw .popup-content {
+  border: 4px solid #0066ff;
+}
+
+.popup.draw h2 {
+  color: #202020;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+@keyframes popupShow {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ปุ่ม mute */
+#mute-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  font-size: 22px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#mute-btn:hover {
+  background: #ffe6ea;
+}
+
+/* animation ตอนกดเริ่มเกม */
+.start-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+/* fade out start screen */
+.fade-out {
+  animation: fadeOutZoom 0.6s forwards;
+}
+
+@keyframes fadeOutZoom {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.home-btn {
+  background: #ff71da;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Kanit", sans-serif;
+  font-size: 14px;
+}
+
+.home-btn:hover {
+  color: #0066ff;
+  background: #ffd1f3;
+}
+
+/* fade in หน้าหลัก */
+.fade-in {
+  animation: fadeInZoom 0.6s forwards;
+}
+
+p {
+  line-height: 1.6;
+}
+
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 360px) {
+  .cover-img {
+    width: 110px;
+    height: 110px;
+  }
+
+  #board {
+    gap: 8px;
+  }
+}

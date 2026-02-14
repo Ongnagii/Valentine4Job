@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>💖 XOX 4 Job 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="start-screen">
+  <img src="image/VLT_2026_cover.png" class="cover-img" alt="love">
+
+  <h1 class="love-title">
+    <span id="lover-name">ถึง เจ้าไอดินที่น่ารัก💖</span>
+  </h1>
+
+  <img src="image/VLT_2026_Loading.gif" class="loading-img" alt="loading">
+  
+  <button class="start-btn" onclick="startGame()"> เริ่มเกม 🎮</button>
+
+  <p id="love-message" class="subtitle"></p>
+
+</div>
+
+<div id="game-screen" class="hidden"> <!--หน้าหลัก-->
+
+  <h1>
+    <span id="h1-name">💘 XOX วาเลนไทน์ 💘</span>
+  </h1>
+
+  <p class="love-thinking">บอทนานา Activate ปิ๊ปๆ</p>
+  <div id="bot-thinking">💗</div>
+
+  <div id="board">
+    <div class="cell" onclick="playerMove(0)"></div>
+    <div class="cell" onclick="playerMove(1)"></div>
+    <div class="cell" onclick="playerMove(2)"></div>
+    <div class="cell" onclick="playerMove(3)"></div>
+    <div class="cell" onclick="playerMove(4)"></div>
+    <div class="cell" onclick="playerMove(5)"></div>
+    <div class="cell" onclick="playerMove(6)"></div>
+    <div class="cell" onclick="playerMove(7)"></div>
+    <div class="cell" onclick="playerMove(8)"></div>
+    
+  </div>
+
+  <p id="status"></p>
+  <button onclick="resetGame()">เล่นใหม่</button>
+
+  <script src="script.js"></script>
+
+  <!-- POP UP -->
+    <div id="popup" class="popup hidden">
+    <div class="popup-content">
+        <img id="popup-image" src="image/win_VLT.png" alt="love" />
+        <h2 id="popup-title"></h2>
+        <p id="popup-message"></p>
+
+    <div class="popup-buttons">
+      <button class="restart-btn" onclick="closePopup()">เล่นใหม่ 💞</button>
+      <button class="home-btn" onclick="goHome()">กลับหน้าหลัก 🏠</button>
+    </div>
+    </div>
+    </div>
+
+    <!-- BGM -->
+    <audio id="bgm" src="sound/BGM.mp3" loop></audio>
+
+    <button id="mute-btn" onclick="toggleMute()">
+    🔊
+    </button>
+
+    <!-- CLICK SOUND -->
+    <audio id="player-click-sound" src="sound/click_player.mp3"></audio>
+    <audio id="bot-click-sound" src="sound/click_bot.mp3"></audio>
+</div>
+</body>
+
+</html>
